@@ -7,7 +7,7 @@
   'use strict';
 
   // ====== 設定區（第二階段：把這裡換成 Sheet「發佈到網路」的 CSV 網址）======
-  var CSV_URL = 'sample.csv';
+  var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTM__CpdF1zz1UFR3_GFDmYfVLGNh7nDZQyq9tyVaT-QblWd9eAR5MjA9VW7sxV6Im4vioyOQ95Ooh/pub?gid=1123415856&single=true&output=csv';
   var CACHE_KEY = 'swNewsCacheV1';
   // ==========================================================================
 
