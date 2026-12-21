@@ -4,7 +4,7 @@
     {
       "name": "static-site",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8123", "--directory", "create-a"],
+      "runtimeArgs": ["-m", "http.server", "8123", "--directory", "docs"],
       "port": 8123
     }
   ]

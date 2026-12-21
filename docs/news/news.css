@@ -1,0 +1,50 @@
+/* 最新消息：列表列、徽章、內頁排版（首頁與 news/ 共用；沿用各頁既有的 :root 色票變數） */
+.nl-table{border-top:1px solid var(--line)}
+.nl-row{display:grid;grid-template-columns:112px 92px 1fr;gap:14px;align-items:center;padding:15px 10px;border-bottom:1px solid var(--line);transition:background .18s}
+.nl-row:hover{background:rgba(88,112,75,.08)}
+.nl-date{font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.nl-badge{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#e8e4d6;color:#5f6659;white-space:nowrap}
+.nl-badge.is-notice{background:#dfe7d4;color:#314b35}
+.nl-badge.is-event{background:#f1e2c8;color:#8b5a28}
+.nl-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nl-more{display:inline-block;margin-top:18px;color:var(--blue);font-weight:700}
+.nl-more:hover{color:var(--blue-dark)}
+.nl-empty,.nl-notice{padding:26px 10px;color:var(--muted)}
+.nl-notice{margin-bottom:16px;padding:12px 16px;background:#fffdf7;border:1px solid var(--line);font-size:.88rem}
+
+.nl-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.nl-chip{padding:6px 16px;border:1px solid var(--line);border-radius:99px;background:#fffdf7;font-size:.9rem;font-weight:600;color:var(--muted);transition:.18s}
+.nl-chip:hover{border-color:var(--gold);color:var(--ink)}
+.nl-chip.on{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.nl-pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:28px}
+.nl-pager a,.nl-pager span{min-width:38px;padding:6px 12px;text-align:center;border:1px solid var(--line);background:#fffdf7;font-size:.9rem}
+.nl-pager a:hover{border-color:var(--gold)}
+.nl-pager .on{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.nl-pager .off{opacity:.4}
+
+.nd-title{font:600 clamp(1.5rem,3vw,2.1rem)/1.45 "Noto Serif TC",serif;color:var(--blue-dark);margin:0 0 10px;text-align:center}
+.nd-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-size:.9rem;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.nd-body p{margin:0 0 1.1em;overflow-wrap:anywhere}
+.nd-body a{color:var(--blue);text-decoration:underline}
+.nd-img{margin:30px 0 0;text-align:center}
+.nd-img img{max-width:100%;height:auto;display:inline-block;cursor:zoom-in;background:#efeadb}
+.nd-related{margin-top:48px}
+.nd-related h2{font:600 1.25rem "Noto Serif TC",serif;color:var(--blue-dark);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.nd-related ul{list-style:none;margin:0;padding:0}
+.nd-related li{padding:8px 0 8px 18px;position:relative}
+.nd-related li:before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.nd-related a:hover{color:var(--blue);text-decoration:underline}
+.nd-pn{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.92rem}
+.nd-pn a{color:var(--blue);font-weight:700;max-width:46%}
+.nd-pn a:hover{color:var(--blue-dark)}
+.nd-pn .next{margin-left:auto;text-align:right}
+.nd-back{display:inline-block;margin-bottom:22px;color:var(--blue);font-weight:700}
+
+.nl-lightbox{position:fixed;inset:0;z-index:50;background:rgba(20,28,18,.88);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.nl-lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+
+@media(max-width:760px){
+  .nl-row{grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 4px}
+  .nl-date{grid-column:1}.nl-type{grid-column:2;justify-self:start}
+  .nl-title{grid-column:1 / -1;white-space:normal}
+}

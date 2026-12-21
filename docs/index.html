@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="news/news.css">
   <style>
     :root{--ink:#34402f;--muted:#687064;--paper:#faf7ed;--blue:#58704b;--blue-dark:#314b35;--gold:#a87542;--line:#e5dfcf;--cream:#eee7d3}
     *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",sans-serif;line-height:1.7} a{color:inherit;text-decoration:none}
@@ -29,10 +30,11 @@
 </head>
 <body>
   <div class="topbar"><div class="wrap"><span>台灣基督長老教會・台北中會</span><span class="extra"><a href="tel:0282091038">02-8209-1038</a>　｜　<a href="mailto:sheng-wang1952@hotmail.com">sheng-wang1952@hotmail.com</a></span></div></div>
-  <header><nav class="nav wrap" aria-label="主要選單"><a class="brand" href="#top"><img class="brand-logo" src="assets/church-logo.png" alt="聖望教會 Logo"><span><span class="brand-name">聖望教會</span><span class="brand-en">SENG WANG PRESBYTERIAN CHURCH</span></span></a><button class="menu" aria-label="開啟選單" aria-expanded="false">☰</button><div class="links"><a href="story/index.html">聖望的故事</a><a href="#about">認識聖望</a><a href="#announcements">教會消息</a><a href="#life">信仰生活</a><a href="epaper.html">每週週報</a><a href="map/index.html">交通地圖</a><a href="team/index.html">傳道／行政團隊</a><a href="board/index.html">留言板</a><a class="fb-link" href="https://www.facebook.com/profile.php?id=100070260430549" target="_blank" rel="noopener">Facebook ↗</a></div></nav></header>
+  <header><nav class="nav wrap" aria-label="主要選單"><a class="brand" href="#top"><img class="brand-logo" src="assets/church-logo.png" alt="聖望教會 Logo"><span><span class="brand-name">聖望教會</span><span class="brand-en">SENG WANG PRESBYTERIAN CHURCH</span></span></a><button class="menu" aria-label="開啟選單" aria-expanded="false">☰</button><div class="links"><a href="story/index.html">聖望的故事</a><a href="#about">認識聖望</a><a href="#latest-news">最新消息</a><a href="#announcements">教會消息</a><a href="#life">信仰生活</a><a href="epaper.html">每週週報</a><a href="map/index.html">交通地圖</a><a href="team/index.html">傳道／行政團隊</a><a href="board/index.html">留言板</a><a class="fb-link" href="https://www.facebook.com/profile.php?id=100070260430549" target="_blank" rel="noopener">Facebook ↗</a></div></nav></header>
   <main id="top">
     <section class="hero"><div class="wrap hero-content"><div class="eyebrow">SENG WANG PRESBYTERIAN CHURCH</div><h1>在愛中相遇，<br>在盼望中同行。</h1><p>我們是台灣基督長老教會聖望教會，邀請您一同來敬拜、認識信仰，讓生命在基督裡得著更新與盼望。</p><div class="actions"><a class="button primary" href="#visit">首次來訪資訊　↓</a><a class="button primary" href="https://www.facebook.com/profile.php?id=100070260430549" target="_blank" rel="noopener">追蹤教會動態　↗</a></div></div><span class="hero-note">台灣基督長老教會 聖望教會</span></section>
     <section id="about"><div class="wrap welcome-grid"><div><div class="eyebrow">WELCOME</div><h2 class="section-head serif">歡迎來到聖望教會</h2><p class="statement">讓我們在每一次的敬拜、每一段真誠的關係中，<em>一同經歷上帝的恩典。</em></p><p class="detail">無論您正尋找一個可以安靜禱告的地方，或盼望在信仰的路上有人同行，聖望教會都誠摯歡迎您。</p><a class="button" style="background:var(--blue);color:#fff" href="#visit">規劃您的來訪　→</a></div><aside class="info-card"><h3>教會資訊</h3><div class="info-row"><strong>聖望教會聚會時間表</strong><span>台語禮拜：週日上午 9:30<br>主日學：週日上午 9:30<br>聖歌隊：週日上午 11:00<br>樂器班：週日中午 12:00</span></div><div class="info-row"><strong>教會地址</strong><span>桃園市龜山區萬壽路一段50巷2號</span></div><div class="info-row"><strong>聯絡電話</strong><span>02-8209-1038／02-8209-1055</span></div></aside></div></section>
+    <section class="latest" id="latest-news" style="padding:72px 0 56px"><div class="wrap"><div class="section-head"><div class="eyebrow">LATEST NEWS</div><h2>最新消息</h2><p>教會公告與活動訊息，點選標題可查看完整內容與圖片。</p></div><div id="home-news"><div class="nl-empty">載入中…</div></div><a class="nl-more" href="news/index.html">更多消息 →</a></div></section>
     <section class="announce" id="announcements"><div class="wrap"><div class="section-head"><div class="eyebrow">ANNOUNCEMENTS</div><h2>教會消息與代禱</h2><p>掌握教會最新消息、代禱事項與裝備課程，內容由教會定期更新。</p></div><div class="announce-grid">
       <div class="announce-card"><h3>教會消息</h3><div class="announce-body" data-src="FileText/church-news.txt">載入中…</div></div>
       <div class="announce-card"><h3>教界消息</h3><div class="announce-body" data-src="FileText/churchs-news.txt">載入中…</div></div>
@@ -47,6 +49,18 @@
     <section class="news"><div class="wrap news-card"><div><div class="eyebrow">CHURCH NEWS</div><h2>教會消息・每週週報</h2><p>下載最新週報，掌握主日程序、教會消息與代禱事項。</p></div><a class="button" href="epaper.html">查看每週週報　→</a></div></section>
   </main>
   <footer><div class="wrap footer-grid"><div><strong>台灣基督長老教會 聖望教會</strong><p>Seng Wang Presbyterian Church, PCT　・　© 2026</p></div><div class="footer-links"><a href="#about">認識聖望</a><a href="epaper.html">每週週報</a><a href="#visit">交通與聯絡</a><a href="https://www.facebook.com/profile.php?id=100070260430549" target="_blank" rel="noopener">Facebook</a></div></div></footer>
+  <script src="news/news.js"></script>
+  <script>
+    // 首頁「最新消息」：最新 6 則（資料來源見 news/news.js）
+    SWNews.load().then(s=>{
+      const box=document.getElementById('home-news');box.textContent='';
+      if(s.fromCache){const n=document.createElement('div');n.className='nl-notice';n.textContent='目前無法連線取得最新資料，以下為上次載入的內容。';box.appendChild(n)}
+      if(!s.rows.length){const e=document.createElement('div');e.className='nl-empty';e.textContent=s.error?'消息暫時無法載入，請稍後再試，或洽教會辦公室。':'目前尚無最新消息。';box.appendChild(e);return}
+      const t=document.createElement('div');t.className='nl-table';
+      s.rows.slice(0,6).forEach(it=>t.appendChild(SWNews.listRow(it,'news/index.html?id='+encodeURIComponent(it.id))));
+      box.appendChild(t);
+    });
+  </script>
   <script>
     const menu=document.querySelector('.menu'),links=document.querySelector('.links');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰'});document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
     document.querySelectorAll('.announce-body[data-src]').forEach(el=>{

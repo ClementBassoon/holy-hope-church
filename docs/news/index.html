@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="台灣基督長老教會聖望教會最新消息：教會公告與活動訊息。">
+  <title>最新消息｜聖望教會</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="news.css">
+  <style>
+    :root{--ink:#34402f;--muted:#687064;--paper:#faf7ed;--blue:#58704b;--blue-dark:#314b35;--gold:#a87542;--line:#e5dfcf;--cream:#eee7d3}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",sans-serif;line-height:1.9}.wrap{width:min(960px,calc(100% - 40px));margin:auto}a{color:inherit;text-decoration:none}
+    .topbar{background:var(--blue-dark);color:#eff1e8;font-size:.84rem}.topbar .wrap{padding:10px 0}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px}.mark{width:50px;height:50px;padding:2px;border:3px solid var(--blue-dark);border-radius:50%;background:var(--blue-dark);object-fit:cover;object-position:center}.brand strong{display:block;font:600 1.2rem/1 "Noto Serif TC",serif}.brand span{display:block;font-size:.62rem;color:var(--muted);letter-spacing:.08em;margin-top:5px}.back{font-size:.9rem;color:var(--blue);font-weight:700}
+    .hero{min-height:200px;display:flex;align-items:end;color:#fff;background:linear-gradient(90deg,rgba(40,57,36,.9),rgba(49,75,53,.54)),url('../assets/church-exterior.jpg') center/cover}.hero .wrap{padding:44px 0}.eyebrow{color:#ead6a4;font-size:.78rem;font-weight:700;letter-spacing:.16em}.hero h1{font:600 clamp(2.1rem,4.4vw,3.2rem)/1.25 "Noto Serif TC",serif;margin:9px 0}.hero p{margin:0;color:#f0f0e7}
+    .content{padding:56px 0 72px;min-height:50vh}
+    .footer{background:#17252e;color:#dce6e7;padding:30px 0;font-size:.82rem}.footer p{margin:0}
+    @media(max-width:760px){.nav{height:70px}.brand span{display:none}.hero{min-height:170px}.hero .wrap{padding:34px 0}.content{padding:40px 0 56px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap">台灣基督長老教會・台北中會</div></div>
+  <nav class="nav wrap"><a class="brand" href="../index.html"><img class="mark" src="../assets/church-logo.png" alt="聖望教會 Logo"><span><strong>聖望教會</strong><span>SENG WANG PRESBYTERIAN CHURCH</span></span></a><a class="back" href="../index.html">← 回到首頁</a></nav>
+  <header class="hero"><div class="wrap"><div class="eyebrow">CHURCH NEWS</div><h1>最新消息</h1><p>教會公告與活動訊息</p></div></header>
+  <main class="content"><div class="wrap" id="app">載入中…</div></main>
+  <footer class="footer"><div class="wrap"><p>台灣基督長老教會 聖望教會　・　Seng Wang Presbyterian Church, PCT</p></div></footer>
+  <script src="news.js"></script>
+  <script>
+  (function () {
+    var PAGE_SIZE = 10;
+    var app = document.getElementById('app');
+    var state = null; // { rows, fromCache, error }
+
+    function h(tag, cls, text) {
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text != null) el.textContent = text;
+      return el;
+    }
+    function href(o) {
+      var p = new URLSearchParams();
+      Object.keys(o).forEach(function (k) { if (o[k]) p.set(k, o[k]); });
+      var s = p.toString();
+      return 'index.html' + (s ? '?' + s : '');
+    }
+    function navLink(text, to, cls) {
+      var a = h('a', cls, text); a.href = to; a.setAttribute('data-nav', ''); return a;
+    }
+    function banner() {
+      if (state.fromCache) app.appendChild(h('div', 'nl-notice', '目前無法連線取得最新資料，以下為上次載入的內容。'));
+    }
+
+    function renderList(type, page) {
+      document.title = '最新消息｜聖望教會';
+      var rows = state.rows;
+      var types = [];
+      rows.forEach(function (r) { if (r.type && types.indexOf(r.type) < 0) types.push(r.type); });
+      if (type && types.indexOf(type) < 0) type = '';
+      var shown = type ? rows.filter(function (r) { return r.type === type; }) : rows;
+      var pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+      page = Math.min(Math.max(1, page), pages);
+
+      app.textContent = '';
+      banner();
+      if (types.length > 1) {
+        var f = h('div', 'nl-filter');
+        [''].concat(types).forEach(function (t) {
+          f.appendChild(navLink(t || '全部', href({ type: t }), 'nl-chip' + (t === type ? ' on' : '')));
+        });
+        app.appendChild(f);
+      }
+      if (!shown.length) {
+        app.appendChild(h('div', 'nl-empty', state.error ? '消息暫時無法載入，請稍後再試，或洽教會辦公室。' : '目前尚無消息。'));
+        return;
+      }
+      var table = h('div', 'nl-table');
+      shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach(function (it) {
+        table.appendChild(SWNews.listRow(it, href({ id: it.id }), true));
+      });
+      app.appendChild(table);
+
+      if (pages > 1) {
+        var pg = h('div', 'nl-pager');
+        pg.appendChild(page > 1 ? navLink('‹', href({ type: type, page: page - 1 })) : h('span', 'off', '‹'));
+        for (var i = 1; i <= pages; i++) {
+          pg.appendChild(i === page ? h('span', 'on', String(i)) : navLink(String(i), href({ type: type, page: i })));
+        }
+        pg.appendChild(page < pages ? navLink('›', href({ type: type, page: page + 1 })) : h('span', 'off', '›'));
+        app.appendChild(pg);
+      }
+    }
+
+    function renderDetail(id) {
+      var rows = state.rows;
+      var idx = rows.findIndex(function (r) { return r.id === id; });
+      app.textContent = '';
+      if (idx < 0) {
+        document.title = '最新消息｜聖望教會';
+        app.appendChild(h('div', 'nl-empty', state.error ? '消息暫時無法載入，請稍後再試。' : '找不到這則消息，可能已下架。'));
+        app.appendChild(navLink('← 回到消息列表', href({}), 'nd-back'));
+        return;
+      }
+      var it = rows[idx];
+      document.title = it.title + '｜聖望教會';
+      banner();
+      app.appendChild(navLink('← 回到消息列表', href({}), 'nd-back'));
+      app.appendChild(h('h1', 'nd-title', it.title));
+
+      var meta = h('div', 'nd-meta');
+      var wk = SWNews.weekday(it.date);
+      meta.appendChild(h('span', '', '發佈時間：' + it.date + (wk ? '（星期' + wk + '）' : '')));
+      if (it.type) meta.appendChild(h('b', 'nl-badge' + SWNews.typeClass(it.type), it.type));
+      app.appendChild(meta);
+
+      var body = h('div', 'nd-body');
+      SWNews.renderBody(body, it.body);
+      app.appendChild(body);
+
+      var src = SWNews.imageUrl(it.image, 1600);
+      if (src) {
+        var fig = h('figure', 'nd-img');
+        var img = document.createElement('img');
+        img.loading = 'lazy'; img.alt = it.title; img.src = src;
+        img.onerror = function () { fig.remove(); };
+        img.onclick = function () { lightbox(src); };
+        fig.appendChild(img);
+        app.appendChild(fig);
+      }
+
+      var related = rows.filter(function (r) { return r.id !== it.id && r.type === it.type; }).slice(0, 5);
+      if (related.length) {
+        var sec = h('section', 'nd-related');
+        sec.appendChild(h('h2', '', '相關消息'));
+        var ul = h('ul');
+        related.forEach(function (r) {
+          var li = h('li');
+          li.appendChild(navLink(r.title, href({ id: r.id })));
+          ul.appendChild(li);
+        });
+        sec.appendChild(ul);
+        app.appendChild(sec);
+      }
+
+      // 列表由新到舊：上一則 = 較新的一則，下一則 = 較舊的一則
+      var pn = h('nav', 'nd-pn');
+      if (idx > 0) pn.appendChild(navLink('‹ 上一則：' + rows[idx - 1].title, href({ id: rows[idx - 1].id })));
+      if (idx < rows.length - 1) pn.appendChild(navLink('下一則：' + rows[idx + 1].title + ' ›', href({ id: rows[idx + 1].id }), 'next'));
+      if (pn.children.length) app.appendChild(pn);
+    }
+
+    function lightbox(src) {
+      var box = h('div', 'nl-lightbox');
+      var img = document.createElement('img'); img.src = src; img.alt = '';
+      box.appendChild(img);
+      function close() { box.remove(); document.removeEventListener('keydown', onKey); }
+      function onKey(e) { if (e.key === 'Escape') close(); }
+      box.onclick = close;
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(box);
+    }
+
+    function render() {
+      var p = new URLSearchParams(location.search);
+      var id = p.get('id');
+      if (id) renderDetail(id);
+      else renderList(p.get('type') || '', parseInt(p.get('page'), 10) || 1);
+    }
+
+    // 站內換頁不重新載入資料
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-nav]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+      render();
+      window.scrollTo({ top: 0 });
+    });
+    window.addEventListener('popstate', render);
+
+    SWNews.load().then(function (s) { state = s; render(); });
+  })();
+  </script>
+</body>
+</html>
