@@ -100,5 +100,8 @@
       wrap.appendChild(cite);
     }).catch(()=>{});
   </script>
+<style>#christmas-poster{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:visible}#christmas-poster::backdrop{background:rgba(0,0,0,.72)}#christmas-poster img{display:block;width:auto;height:auto;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);border-radius:8px;box-shadow:0 8px 36px rgba(0,0,0,.45)}#christmas-poster button{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#222;color:#fff;font:32px/1 sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}</style>
+<dialog id=christmas-poster aria-label=平安夜聖誕音樂會海報><button type=button aria-label=關閉海報 onclick=this.parentElement.close()>×</button><img src=assets/christmas-eve-2026.png alt=聖望長老教會平安夜聖誕音樂會，2026年12月24日19:00至20:00，18:30開放入場，自由入座></dialog>
+<script>document.currentScript.previousElementSibling.showModal();</script>
 </body>
 </html>
